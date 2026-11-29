@@ -3,7 +3,6 @@ import React from 'react';
 interface ToggleProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  label?: string;
 }
 
 export const CheckBox: React.FC<ToggleProps> = ({ checked, onChange }) => {

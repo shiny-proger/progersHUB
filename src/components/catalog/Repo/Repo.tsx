@@ -48,7 +48,7 @@ export default function Repo({name, owner, par, level, lang, format, recomend}: 
                    
                 )}
             </AnimatePresence>
-                <div className="grid gap-2 border-2 rounded-md p-5 items-center">
+                <div className="grid gap-2 border-2 rounded-md p-5 items-center h-fit">
                     <div className="flex justify-between">
                         <NavLink to={"/repo/"+name} className="grid">
                         <h3>{name}</h3>

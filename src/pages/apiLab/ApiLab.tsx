@@ -31,7 +31,6 @@ export default function ApiLab(){
             <CheckBox 
                 checked={isEnabled} 
                 onChange={setIsEnabled} 
-                label="Включить уведомления" 
             />
             
             <Badge />

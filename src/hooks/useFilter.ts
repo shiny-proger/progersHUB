@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { goTo } from "../paths/paths";
-import { paths } from "../paths/paths";
+
 
 export type keyType = {
     progLang: string[];

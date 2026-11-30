@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { goTo } from "../paths/paths";
+import { paths } from "../paths/paths";
 
 export type keyType = {
     progLang: string[];
-    line:string[],
     lvl:string[],
     format:string[],
     lang:string[],
@@ -11,7 +12,6 @@ export type keyType = {
 
 const key: keyType={
     progLang:[],
-    line:[],
     lvl:[],
     format:[],
     lang:[],
@@ -30,17 +30,25 @@ export default function useFilters(){
                 : [...arr, chipName]
             return {...prev, [cat]:next}
         })
+        setApplied(prev => {
+            const arr = prev[cat]
+            const next = arr.includes(chipName)
+                ? arr.filter(v=>v!==chipName)
+                : [...arr, chipName]
+            return {...prev, [cat]:next}
+        });
+        
     }
 
     function appliy(){
-        setApplied(keys)
+        setApplied(keys);
     }
 
     function reset(){
         setKeys(key);
-        setApplied(keys)
+        setApplied(keys);
+        goTo("/catalog/all")
     }
-     
 
     return { keys, applied, newFil, appliy, reset};
 }

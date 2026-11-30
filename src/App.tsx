@@ -19,7 +19,7 @@ function App() {
       <Routes>
             <Route path="/" element={<ProgerHub />} />
             <Route path="/languages" element={<Languages />} />
-            <Route path="/Catalog" element={<Catalog />} />
+            <Route path="/catalog/:lang" element={<Catalog />} />
             <Route path="/api-lab" element={<ApiLab />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/repo/:repoName" element={<RepoAll />} />

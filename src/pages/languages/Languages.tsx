@@ -14,19 +14,21 @@ import php from "../../assets/langs/php.png"
 import swift from "../../assets/langs/swift.png"
 import kotlin from "../../assets/langs/kotlin.png"
 import { Link } from "react-router-dom"
+import { NavLink } from "react-router-dom"
+
 
 import { motion } from "motion/react"
 const cards = [
      { src: js, head: "JavaScript", parag: "Изучаем JavaScript по GitHub-репозиториям!",count: 26 },
      { src: ts, head: "TypeScript", parag: "Грокаем TypeScript по GitHub-репозиториям!", count: 15 },
      { src: python, head: "Python", parag: "Изучаем Python по GitHub-репозиториям!", count: 41 },
-     { src: c, head: "C (Си)", parag: "Осваиваем язык C по GitHub-репозиториям!", count: 9 },
+     { src: c, head: "C", parag: "Осваиваем язык C по GitHub-репозиториям!", count: 9 },
      { src: cpp, head: "C++", parag: "Исследуем C++ по GitHub-репозиториям!", count: 8 },
-     { src: csharp, head: "Csharp", parag: "Зарываемся в C++ по GitHub-репозиториям!", count: 10},
+     { src: csharp, head: "C#", parag: "Зарываемся в C++ по GitHub-репозиториям!", count: 10},
      { src: java, head: "Java", parag: "Препарируем Java по GitHub-репозиториям!", count:10 },
      { src: golang, head: "Golange", parag: "Ковыряем Golange по GitHub-репозиториям!", count: 18 },
-     { src: github, head: "GitHub", parag: "Эксперементируем с GitHub по GitHub-репозиториям!", count:14},
-     { src: web, head: "WEB (HTML & CSS)", parag: "Разбираемся в вебе по GitHub-репозиториям!", count: 17 },
+     { src: github, head: "Git и GitHub", parag: "Эксперементируем с GitHub по GitHub-репозиториям!", count:14},
+     { src: web, head: "HTML и CSS", parag: "Разбираемся в вебе по GitHub-репозиториям!", count: 17 },
      
      { src: dart, head: "Dart", parag: "Обкатываем Dart по GitHub-репозиториям!", count:14 },
      { src: php, head: "Php", parag: "Курим php по лучшим GitHub-репозиториям!", count:10 },
@@ -36,6 +38,7 @@ const cards = [
 
 
 function Languages(){
+     
      return (
           <>
                {/* <div className="text-center xl:mt-80 mt-50">
@@ -49,24 +52,27 @@ function Languages(){
                <div className="flex justify-center ">
                     <div className="inline-grid lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 md:gap-10 gap-3 items-center lg:mb-10 mb-10">
                          {cards.map((elem, index) => (
-                              <motion.div
-                              key={elem.head}
-                              initial={{ opacity: 0, y: 20 }}
-                              whileInView={{
-                                   opacity: 1,
-                                   y: 0,
-                                   transition: { duration: 0.5, delay: index * 0.15 },
-                              }}
-                              viewport={{ once: true }}
-                              whileHover={{ scale: 1.05 }}
-                              >
-                                   <BlockPL 
-                                        src={elem.src} 
-                                        head={elem.head} 
-                                        parag={elem.parag} 
-                                        count={elem.count}
-                                        />
-                              </motion.div>
+                              <NavLink to={window.location.origin +"/catalog/"+elem.head} end>
+                                   <motion.div
+                                   key={elem.head}
+                                   initial={{ opacity: 0, y: 20 }}
+                                   whileInView={{
+                                        opacity: 1,
+                                        y: 0,
+                                        transition: { duration: 0.5, delay: index * 0.15 },
+                                   }}
+                                   viewport={{ once: true }}
+                                   whileHover={{ scale: 1.05 }}
+                                   >
+                                        <BlockPL 
+                                             src={elem.src} 
+                                             head={elem.head} 
+                                             parag={elem.parag} 
+                                             count={elem.count}
+                                             
+                                             />
+                                   </motion.div>
+                              </NavLink>
                          ))}
                     </div>
                </div>

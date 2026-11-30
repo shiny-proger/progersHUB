@@ -15,7 +15,7 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { to: paths.language(), label: "Каталог ЯП", url:"/languages" },
-  { to: paths.catalog(), label: "Фильтры", url:"/catalog" },
+  { to: paths.catalog(), label: "Фильтры", url:"/catalog",  },
   { to: paths.profile(), label: "Пет-проекты", url:"/petprojects" },
   { to: paths.language(), label: "Сравнение", url:"/compare" },
 ];
@@ -39,7 +39,7 @@ export default function Menu(){
                             return (
                                 
                                 <NavLink 
-                                    to={elem.to}
+                                    to={elem.to+(elem.to==="/catalog" ? "/all": "")}
                                     end={elem.end}
                                     className={'w-fit ' + (pathname===elem.url ? 
                                         " duration-50 border-b-2 border-b-(--osn-or)" : 

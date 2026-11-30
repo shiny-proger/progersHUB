@@ -9,7 +9,7 @@ import { useParams } from "react-router-dom";
 function Catalog(){
      const [isFil, setIsFil]=useState(false);
      const [count, setCount] = useState(5);
-     const {keys, applied, newFil, appliy, reset}=useFilters()
+     const {keys, applied, newFil, reset}=useFilters()
      const { lang } = useParams();
      function goToFil(lang:string){
           newFil("progLang", lang);
@@ -37,7 +37,7 @@ function Catalog(){
                    <p>{filtered.length} репозитоориев собрано по вашему запросу</p>
               </div>
               <div className="grid sm:flex gap-5">
-                   <Filters draft={keys} newFil={newFil} appliy={appliy} reset={reset} />
+                   <Filters draft={keys} newFil={newFil} reset={reset} />
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                         {filtered.slice(0, count).map((elem)=>{
                         return(

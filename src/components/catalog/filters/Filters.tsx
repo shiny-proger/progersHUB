@@ -3,16 +3,15 @@ import type { keyType } from "../../../hooks/useFilter";
 import Chip from "../../ui/chip/Chip"
 import { CheckBox } from "../../ui/CheckBox/CheckBox"
 import Button from "../../ui/button/Button";
-import { NavLink } from "react-router-dom";
+
 
 type filType={
     draft: keyType
     newFil: (cat: keyof keyType, chipName: string)=>void
-    appliy: ()=>void
     reset: ()=>void
 }
 
-export default function Filters({draft, newFil, appliy, reset}: filType){
+export default function Filters({draft, newFil, reset}: filType){
     const [isArchive, setIsArchive] = useState<boolean>(false)
     const [isIssue, setIsIssue] = useState<boolean>(false)
 
@@ -102,9 +101,7 @@ export default function Filters({draft, newFil, appliy, reset}: filType){
             />
             </div>
             <div className="grid gap-3 items-center ">
-                <Button text='Сбросить фильтры' col={1} margin="" numCSS={true} onClick={reset} >
-                    <NavLink to={window.location.host + "/catalog"}></NavLink>
-                </Button>
+                <Button text='Сбросить фильтры' col={1} margin="" numCSS={true} onClick={reset} />
             </div>
         </div>
     )

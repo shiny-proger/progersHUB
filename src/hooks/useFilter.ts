@@ -40,9 +40,7 @@ export default function useFilters(){
         
     }
 
-    function appliy(){
-        setApplied(keys);
-    }
+ 
 
     function reset(){
         setKeys(key);
@@ -50,5 +48,5 @@ export default function useFilters(){
         goTo("/catalog/all")
     }
 
-    return { keys, applied, newFil, appliy, reset};
+    return { keys, applied, newFil, reset};
 }

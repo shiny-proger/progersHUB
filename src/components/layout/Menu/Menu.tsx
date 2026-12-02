@@ -15,7 +15,7 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { to: paths.language(), label: "Каталог ЯП", url:"/languages" },
-  { to: paths.catalog(), label: "Фильтры", url:"/catalog",  },
+  { to: paths.catalog(), label: "Фильтры", url:"/catalog/all",  },
   { to: paths.profile(), label: "Пет-проекты", url:"/petprojects" },
   { to: paths.language(), label: "Сравнение", url:"/compare" },
 ];

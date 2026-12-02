@@ -75,9 +75,9 @@ function Catalog(){
                                    name="НЕ НАЙДЕНО" 
                                    owner="НЕ НАЙДЕНО" 
                                    par="НЕ НАЙДЕНО" 
-                                   level="НЕ НАЙДЕНО" 
-                                   lang="НЕ НАЙДЕНО" 
-                                   format="НЕ НАЙДЕНО" 
+                                   level="НЕТ" 
+                                   lang="НЕТ" 
+                                   format="НЕТ" 
                                    recomend={false} 
                                    />
                          

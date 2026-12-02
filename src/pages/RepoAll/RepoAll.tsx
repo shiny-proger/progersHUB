@@ -10,6 +10,7 @@ import type { Repo } from '../../types/github'
 import { useState, useEffect } from "react";
 import PageSkeleton from "../../components/layout/pageSceleton/PageSceleton";
 import ErrorAPI from "../Errors/ErrorAPI";
+import NoRepo from "../Errors/NoRepo";
 
 type Prop={ owner: string; 
     name: string; 
@@ -24,9 +25,7 @@ type Prop={ owner: string;
     tutor: string; 
 }
 
-export default function RepoAll(){
-    
-
+export default function RepoAll(){ 
     const { repoName } = useParams();
     const obj: Prop | undefined =catalog.find((repo)=>repo.name===repoName);
 
@@ -36,7 +35,7 @@ export default function RepoAll(){
 
     if (!obj){
         return (
-            <h1>Такого репо нет</h1>
+            <NoRepo/>
         )
     } else {
         const {isSave, isHidden, saveRepo, unsaveRepo}=useSave(obj.name);
